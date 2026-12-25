@@ -75,6 +75,17 @@ export default withMermaid(defineConfig({
         href: 'https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..800;1,400..600&family=Overpass+Mono:wght@400..600&family=BIZ+UDPGothic:wght@400;700&display=swap',
       },
     ],
+    // Page views, counted without cookies. Every site shares one GoatCounter account, so
+    // the host goes into the path. theme/index.ts counts client-side navigation.
+    ['script', {}, 'window.goatcounter = { path: (p) => location.host + p }'],
+    [
+      'script',
+      {
+        async: '',
+        'data-goatcounter': 'https://kanywst.goatcounter.com/count',
+        src: 'https://gc.zgo.at/count.js',
+      },
+    ],
   ],
 
   // Neutral is mermaid's ink-on-paper theme, which keeps diagrams out of the line colours.

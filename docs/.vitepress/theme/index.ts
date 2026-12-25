@@ -8,6 +8,12 @@ import RouteStrip from './RouteStrip.vue'
 import MermaidDiagram from './MermaidDiagram.vue'
 import './custom.css'
 
+declare global {
+  interface Window {
+    goatcounter?: { count?: (vars: { path: string }) => void }
+  }
+}
+
 // Custom pages are rendered through layout slots rather than as component tags in
 // markdown, so the .md files stay plain (no inline-HTML lint).
 // `home: true`    -> the custom Landing replaces the page body.
@@ -16,7 +22,17 @@ import './custom.css'
 // on pages outside /tools/<slug>/.
 export default {
   extends: DefaultTheme,
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
+    // GoatCounter's count.js counts the page a visitor lands on by itself. After that no
+    // new document loads, so each route change is sent here.
+    if (!import.meta.env.SSR) {
+      let last = location.pathname
+      router.onAfterRouteChange = () => {
+        if (location.pathname === last) return
+        last = location.pathname
+        window.goatcounter?.count?.({ path: location.host + last })
+      }
+    }
     app.component('ToolCatalog', ToolCatalog)
     app.component('Landing', Landing)
     // Takes over the name the mermaid plugin registers before enhanceApp runs.
