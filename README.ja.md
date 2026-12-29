@@ -37,20 +37,6 @@ npm test              # カタログレジストリとファイルの整合チ�
 1. upstream を clone してコミットを固定し、メモと出典を `research/<tool>/` に集める。
 2. `templates/tool-doc/` の雛形を使って 6 セクションを英語と日本語で書き、`docs/.vitepress/tools.ts` にプロジェクトを登録する。サイドバーとカタログはこのファイルから作られる。
 
-```text
-docs/                      VitePress サイト
-  .vitepress/
-    config.ts              i18n（英語ルート + 日本語）、サイドバーは tools.ts から生成
-    tools.ts               カタログレジストリ
-    theme/                 カスタムテーマ: カタログカード、ブランド CSS
-  index.md                 英語ホーム
-  tools/<slug>/            英語ディープダイブ（6 ページ）
-  ja/                      日本語ミラー
-templates/tool-doc/        writer がコピーする英日のセクション雛形
-research/<tool>/           プロジェクトごとの作業領域（メモ・出典; src/ は gitignore）
-scripts/check-tools.mjs    CI チェック: 各カタログ項目に全ページが揃っているか
-```
-
 ## ライセンス
 
 [MIT](./LICENSE)

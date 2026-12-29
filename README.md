@@ -37,20 +37,6 @@ npm test              # validate the catalog registry against the files on disk
 1. Clone the upstream, pin a commit, and collect notes and sources in `research/<tool>/`.
 2. Write the six sections in English and Japanese from the skeletons in `templates/tool-doc/`, then register the project in `docs/.vitepress/tools.ts`. The sidebar and the catalog are built from that file.
 
-```text
-docs/                      VitePress site
-  .vitepress/
-    config.ts              i18n (English root + Japanese), sidebar built from tools.ts
-    tools.ts               the catalog registry
-    theme/                 custom theme: catalog cards, brand styling
-  index.md                 English home
-  tools/<slug>/            English deep-dive (6 pages)
-  ja/                      Japanese mirror
-templates/tool-doc/        English and Japanese section skeletons the writer copies
-research/<tool>/           per-project working area (notes, sources; src/ is gitignored)
-scripts/check-tools.mjs    CI check: every catalog entry has all its pages
-```
-
 ## License
 
 [MIT](./LICENSE)
